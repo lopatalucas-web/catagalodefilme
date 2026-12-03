@@ -6,152 +6,396 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #050505;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* CABEÇALHO */
-.cabeçalho {
+.cabecalho {
+    width: 100%;
+    min-height: 72px;
     background-color: #000;
-    height: 75px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
+    padding: 10px 4%;
     border-bottom: 1px solid #222;
+    gap: 20px;
 }
 
-.cabeçalho-titulo {
-    color: white;
-    font-size: 30px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-.imagem-logo {
-    width: 65px;
-    height: 60px;
-    object-fit: contain;
-}
-
-/* ÁREA PRINCIPAL */
-main {
-    padding: 25px;
-}
-
-.filmes-serie {
+/* LOGO */
+.logo {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-/* CARDS DOS FILMES */
-.filme-1,
-.filmes-2,
-.filmes-3 {
-    background: linear-gradient(135deg, #111, #202020);
-    border: 1px solid #42e600;
-    border-radius: 8px;
-    width: 440px;
-    padding: 20px;
-    margin-bottom: 20px;
-    transition: 0.3s;
-}
-
-.filme-1:hover,
-.filmes-2:hover,
-.filmes-3:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 15px #42e600;
-}
-
-/* TÍTULOS */
-.titulo-filme-1,
-.titulo-filme-2,
-.titulo-filme-3 {
-    color: #42e600;
-    font-size: 25px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-/* IMAGENS */
-.imgem-filme-1,
-.filmes-2 img,
-.filmes-3 img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 5px;
-    margin-bottom: 15px;
-}
-
-/* RESUMOS */
-.resumo-filme1,
-.filmes-2 p,
-.filmes-3 p {
-    color: #ddd;
-    font-size: 14px;
-    line-height: 1.6;
-    text-align: justify;
-}
-
-/* LINKS */
-a {
-    color: #42e600;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
     text-decoration: none;
 }
 
-a:hover {
+.logo-icone {
+    font-size: 35px;
+}
+
+.logo strong {
+    display: block;
+    color: #42e600;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.menu a {
     color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 15px 5px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu .ativo {
+    color: #42e600;
+    border-bottom: 2px solid #42e600;
+}
+
+/* PESQUISA */
+.pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #42e600;
+    border-radius: 10px;
+    padding: 8px 12px;
+    width: 220px;
+}
+
+.pesquisa span {
+    font-size: 22px;
+}
+
+.pesquisa input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
+}
+
+.pesquisa input::placeholder {
+    color: #aaa;
+}
+
+/* BANNER */
+.banner {
+    min-height: 255px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 9%;
+    background:
+        radial-gradient(ellipse at 80% 50%, rgba(66, 230, 0, 0.23), transparent 45%),
+        linear-gradient(90deg, #050805, #071307, #020302);
+    border-bottom: 1px solid #222;
+    overflow: hidden;
+}
+
+.banner-conteudo {
+    z-index: 1;
+}
+
+.banner h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+.banner h1 span {
+    color: #42e600;
+}
+
+.banner p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0 18px;
+}
+
+.banner-detalhe {
+    font-size: 125px;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 20px #42e600);
+}
+
+/* BOTÃO PRINCIPAL */
+.botao {
+    display: inline-block;
+    background-color: #42e600;
+    color: black;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: white;
+    box-shadow: 0 0 20px #42e600;
+    transform: scale(1.05);
+}
+
+/* SEÇÃO DE FILMES */
+.secao-filmes {
+    padding: 20px 3% 35px;
+}
+
+.titulo-secao {
+    font-size: 17px;
+    border-left: 3px solid #42e600;
+    padding-left: 12px;
+    margin-bottom: 18px;
+}
+
+/* ORGANIZAÇÃO DOS FILMES */
+.filmes-serie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* CARDS */
+.filme-card {
+    min-width: 0;
+    min-height: 210px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+    border: 1px solid #315c18;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #101510, #080808);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.filme-card:hover {
+    border-color: #42e600;
+    box-shadow: 0 0 15px rgba(66, 230, 0, 0.25);
+    transform: translateY(-4px);
+}
+
+/* IMAGENS */
+.filme-card img {
+    width: 125px;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* INFORMAÇÕES */
+.informacoes-filme {
+    flex: 1;
+}
+
+.informacoes-filme h2 {
+    color: #42e600;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.informacoes-filme p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* BOTÕES DOS FILMES */
+.botao-filme {
+    display: inline-block;
+    background-color: #42e600;
+    color: black;
+    padding: 9px 16px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-filme:hover {
+    background-color: white;
+    box-shadow: 0 0 12px #42e600;
+}
+
+/* MENSAGEM DE PESQUISA */
+.mensagem-vazia {
+    display: none;
+    color: #42e600;
+    text-align: center;
+    padding: 30px;
 }
 
 /* RODAPÉ */
 .rodape {
-    background-color: #080808;
-    border-top: 1px solid #42e600;
-    padding: 25px;
+    background: linear-gradient(to bottom, #101010, #000);
+    border-top: 2px solid #42e600;
+    padding: 25px 20px 15px;
     text-align: center;
+    margin-top: 15px;
 }
 
-.rodape p {
-    color: #888;
+.rodape h3 {
+    color: #42e600;
     font-size: 13px;
-    margin: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
 }
 
-/* LOGO NETFLIX */
-.logo-netiflix {
-    width: 50px;
-    margin: 10px;
+/* REDES SOCIAIS */
+.redes-sociais {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
 }
 
-/* CELULAR */
-@media (max-width: 600px) {
+.redes-sociais a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #42e600;
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-    .cabeçalho {
-        padding: 10px;
+.redes-sociais a:hover {
+    background-color: #42e600;
+    color: black;
+    box-shadow: 0 0 15px #42e600;
+    transform: translateY(-5px);
+}
+
+/* PLATAFORMAS */
+.plataformas {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.plataformas a {
+    color: #888;
+    font-size: 11px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.plataformas a:hover {
+    color: #42e600;
+}
+
+/* DIREITOS AUTORAIS */
+.direitos {
+    color: #888;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.criador {
+    color: #42e600;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 800px) {
+
+    .cabecalho {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    .cabeçalho-titulo {
-        font-size: 23px;
+    .banner {
+        padding: 30px 5%;
+    }
+
+    .banner h1 {
+        font-size: 30px;
     }
 
     .filmes-serie {
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .menu {
+        gap: 18px;
     }
 
-    .filme-1,
-    .filmes-2,
-    .filmes-3 {
+    .menu a {
+        font-size: 12px;
+    }
+
+    .pesquisa {
         width: 100%;
     }
 
-    main {
-        padding: 15px;
+    .banner {
+        min-height: 230px;
+    }
+
+    .banner h1 {
+        font-size: 25px;
+    }
+
+    .banner-detalhe {
+        font-size: 65px;
+    }
+
+    .filme-card {
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .filme-card img {
+        width: 100px;
+        height: 155px;
+    }
+
+    .informacoes-filme h2 {
+        font-size: 16px;
+    }
+
+    .informacoes-filme p {
+        font-size: 12px;
+    }
+
+    .botao-filme {
+        padding: 8px 12px;
     }
 }
