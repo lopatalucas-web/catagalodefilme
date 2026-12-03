@@ -1,96 +1,98 @@
 
-/* CONFIGURAÇÃO GERAL */
+/* RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    background: #080d09;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #050807;
+    color: #fff;
+    font-family: Arial, sans-serif;
 }
 
 /* CABEÇALHO */
 .cabeçalho {
-    background: linear-gradient(90deg, #050805, #102719);
-    height: 100px;
+    width: 100%;
+    min-height: 100px;
+    background: #090f0b;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
-    border-bottom: 3px solid #00ff66;
-    box-shadow: 0 4px 20px rgba(0, 255, 102, 0.15);
+    border-bottom: 2px solid #39ff14;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.15);
 }
 
 .cabeçalho-titulo {
-    color: #00ff66;
     font-size: 38px;
+    color: #39ff14;
     text-transform: uppercase;
     letter-spacing: 3px;
+    text-shadow: 0 0 15px #39ff14;
 }
 
 .imagem-logo {
-    width: 65px;
-    height: 65px;
+    width: 60px;
+    height: 60px;
     object-fit: contain;
 }
 
-/* ÁREA DOS FILMES */
+/* CONTEÚDO */
 main {
-    padding: 50px 5%;
+    width: 100%;
+    padding: 45px 5%;
 }
 
 .filmes-serie {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
     gap: 30px;
-    align-items: start;
 }
 
 /* CARDS */
 .filme-1,
 .filmes-2,
 .filmes-3 {
-    background: #142119;
+    width: 300px;
+    background: linear-gradient(145deg, #132219, #090e0b);
+    border: 1px solid #24532b;
     border-radius: 15px;
-    overflow: hidden;
     padding: 15px;
-    border: 1px solid #24432e;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
-    transition: 0.4s;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #000;
+    transition: 0.4s ease;
 }
 
 .filme-1:hover,
 .filmes-2:hover,
 .filmes-3:hover {
     transform: translateY(-10px);
-    border-color: #00ff66;
-    box-shadow: 0 5px 25px rgba(0, 255, 102, 0.25);
+    border-color: #39ff14;
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.35);
 }
 
-/* TÍTULOS DOS FILMES */
+/* TÍTULOS */
 .titulo-filme-1,
 .titulo-filme-2,
 .titulo-filme-3 {
-    color: #00ff66;
-    font-size: 23px;
+    color: #39ff14;
     text-align: center;
+    font-size: 22px;
     text-transform: uppercase;
     margin: 15px 0;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
 }
 
-/* IMAGENS */
+/* PÔSTERES */
 .imgem-filme-1,
 .filmes-2 img,
 .filmes-3 img {
     width: 100%;
-    height: 380px;
+    height: 390px;
     object-fit: cover;
     border-radius: 10px;
     display: block;
@@ -100,14 +102,14 @@ main {
 .filme-1:hover img,
 .filmes-2:hover img,
 .filmes-3:hover img {
-    transform: scale(1.03);
+    filter: brightness(1.15);
 }
 
-/* TEXTOS */
+/* DESCRIÇÕES */
 .resumo-filme1,
 .filmes-2 p,
 .filmes-3 p {
-    color: #d0d0d0;
+    color: #c4d1c7;
     font-size: 14px;
     line-height: 1.7;
     text-align: justify;
@@ -117,47 +119,56 @@ main {
 /* RODAPÉ */
 .rodape,
 footer {
-    background: #050805;
-    border-top: 3px solid #00ff66;
+    background: #090f0b;
+    border-top: 2px solid #39ff14;
     padding: 30px 20px;
     text-align: center;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
 }
 
 footer p {
     color: #aaa;
-    font-size: 15px;
     margin-bottom: 20px;
 }
 
-/* LOGOS DE STREAMING */
+/* LOGOS */
 .logo-netflix,
 .logo-prime,
 .logo-disney {
     width: 110px;
     height: 50px;
     object-fit: contain;
-    margin: 10px 20px;
+    margin: 10px 15px;
     transition: 0.3s;
 }
 
 .logo-netflix:hover,
 .logo-prime:hover,
 .logo-disney:hover {
-    transform: scale(1.2);
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px #39ff14);
+}
+
+/* SELEÇÃO DE TEXTO */
+::selection {
+    background: #39ff14;
+    color: #050807;
 }
 
 /* RESPONSIVIDADE */
-@media (max-width: 900px) {
+@media (max-width: 950px) {
     .filmes-serie {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .filme-1,
+    .filmes-2,
+    .filmes-3 {
+        width: 45%;
     }
 }
 
 @media (max-width: 600px) {
-    .cabeçalho {
-        height: 85px;
-    }
-
     .cabeçalho-titulo {
         font-size: 25px;
     }
@@ -172,24 +183,18 @@ footer p {
     }
 
     .filmes-serie {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: center;
     }
 
     .filme-1,
     .filmes-2,
     .filmes-3 {
         width: 100%;
-    }
-
-    .imgem-filme-1,
-    .filmes-2 img,
-    .filmes-3 img {
-        height: 400px;
-    }
-
-    .logo-netflix,
-    .logo-prime,
-    .logo-disney {
-        margin: 10px;
+        max-width: 350px;
     }
 }
+
+
+
+
