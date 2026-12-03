@@ -1,157 +1,274 @@
 
-/* CONFIGURAÇÃO GERAL */
+/* CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #050505;
+    background: #101410;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* CABEÇALHO */
-.cabeçalho {
-    background-color: #000;
-    height: 75px;
+/* MENU */
+.menu {
+    background: #080d09;
+    height: 80px;
+    padding: 0 7%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
-    border-bottom: 1px solid #222;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #00e676;
 }
 
-.cabeçalho-titulo {
-    color: white;
-    font-size: 30px;
+.logo {
+    color: #00e676;
+    font-size: 27px;
     font-weight: bold;
-    text-transform: uppercase;
 }
 
-.imagem-logo {
-    width: 65px;
-    height: 60px;
-    object-fit: contain;
+.logo span,
+footer span {
+    color: white;
 }
 
-/* ÁREA PRINCIPAL */
-main {
-    padding: 25px;
-}
-
-.filmes-serie {
+nav {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
+    gap: 30px;
 }
 
-/* CARDS DOS FILMES */
-.filme-1,
-.filmes-2,
-.filmes-3 {
-    background: linear-gradient(135deg, #111, #202020);
-    border: 1px solid #42e600;
-    border-radius: 8px;
-    width: 440px;
-    padding: 20px;
-    margin-bottom: 20px;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
     transition: 0.3s;
 }
 
-.filme-1:hover,
-.filmes-2:hover,
-.filmes-3:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 15px #42e600;
+nav a:hover {
+    color: #00e676;
 }
 
-/* TÍTULOS */
-.titulo-filme-1,
-.titulo-filme-2,
-.titulo-filme-3 {
-    color: #42e600;
-    font-size: 25px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
+/* BANNER */
+.banner {
+    height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    background:
+        linear-gradient(90deg, #101410 5%, rgba(16,20,16,0.8) 45%, transparent),
+        linear-gradient(0deg, #101410, transparent),
+        url("https://br.web.img3.acsta.net/c_310_420/pictures/21/04/14/19/06/3385237.jpg");
+
+    background-size: cover;
+    background-position: center 35%;
 }
 
-/* IMAGENS */
-.imgem-filme-1,
-.filmes-2 img,
-.filmes-3 img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 5px;
-    margin-bottom: 15px;
+.banner-conteudo {
+    max-width: 500px;
 }
 
-/* RESUMOS */
-.resumo-filme1,
-.filmes-2 p,
-.filmes-3 p {
+.banner h2 {
+    color: #00e676;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.banner p {
     color: #ddd;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.botao {
+    display: inline-block;
+    background: #00c853;
+    color: #071109;
+    padding: 13px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #69f0ae;
+    transform: scale(1.05);
+}
+
+/* ÁREA DOS FILMES */
+main {
+    padding: 40px 7%;
+}
+
+.titulo-secao {
+    font-size: 27px;
+    margin-bottom: 25px;
+    border-left: 5px solid #00e676;
+    padding-left: 12px;
+}
+
+/* CARDS */
+.filmes-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.filme {
+    background: #1b241d;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #28352b;
+}
+
+.filme:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #00e676;
+    box-shadow: 0 5px 25px rgba(0, 230, 118, 0.2);
+}
+
+.filme img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.filme-info {
+    padding: 18px;
+}
+
+.filme-info h3 {
+    color: #00e676;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.filme-info p {
+    color: #ccc;
     font-size: 14px;
     line-height: 1.6;
-    text-align: justify;
+    margin-bottom: 15px;
 }
 
-/* LINKS */
-a {
-    color: #42e600;
-    text-decoration: none;
+.filme-info span {
+    color: #69f0ae;
+    font-size: 12px;
+    font-weight: bold;
 }
 
-a:hover {
-    color: white;
+/* STREAMING */
+.streaming {
+    background: #171f19;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.streaming h2 {
+    color: #00e676;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.streaming p {
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.streaming-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+
+.streaming-logos img {
+    width: 120px;
+    height: 55px;
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+.streaming-logos img:hover {
+    transform: scale(1.15);
 }
 
 /* RODAPÉ */
-.rodape {
-    background-color: #080808;
-    border-top: 1px solid #42e600;
-    padding: 25px;
+footer {
+    background: #080d09;
     text-align: center;
+    padding: 30px;
+    border-top: 2px solid #00e676;
 }
 
-.rodape p {
+footer h2 {
+    color: #00e676;
+    margin-bottom: 15px;
+}
+
+footer p {
     color: #888;
     font-size: 13px;
-    margin: 10px;
+    margin-top: 8px;
 }
 
-/* LOGO NETFLIX */
-.logo-netiflix {
-    width: 50px;
-    margin: 10px;
-}
+/* CELULAR E TABLET */
+@media (max-width: 768px) {
 
-/* CELULAR */
-@media (max-width: 600px) {
-
-    .cabeçalho {
-        padding: 10px;
-    }
-
-    .cabeçalho-titulo {
-        font-size: 23px;
-    }
-
-    .filmes-serie {
+    .menu {
+        height: auto;
+        padding: 20px;
         flex-direction: column;
-        align-items: center;
+        gap: 20px;
     }
 
-    .filme-1,
-    .filmes-2,
-    .filmes-3 {
-        width: 100%;
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .banner {
+        height: 350px;
+        padding: 30px 20px;
+    }
+
+    .banner h2 {
+        font-size: 27px;
+    }
+
+    .banner p {
+        font-size: 14px;
     }
 
     main {
-        padding: 15px;
+        padding: 30px 20px;
+    }
+
+    .filmes-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filme img {
+        height: 380px;
+    }
+
+    .streaming-logos {
+        gap: 25px;
+    }
+}
+
     }
 }
