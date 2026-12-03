@@ -1,0 +1,138 @@
+<body> 
+
+ <backegrond-color:red
+</body>
+<cabeçalho {
+/* Reset básico para remover margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212; /* Fundo escuro estilo cinema */
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/* --- CABEÇALHO --- */
+.cabecalho {
+    background-color: #000000;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 3px solid #e50914; /* Linha vermelha destaque */
+}
+
+.cabecalho-titulo {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #e50914;
+}
+
+.imagem-logo {
+    width: 50px;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* --- CONTEÚDO PRINCIPAL (CATÁLOGO) --- */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.filmes-serie {
+    display: flex;
+    flex-wrap: wrap; /* Faz quebrar linha em telas menores */
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Estilo dos cartões dos filmes */
+.filme-1, .filmes-2, .filmes-3 {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    width: 340px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito ao passar o mouse por cima do filme */
+.filme-1:hover, .filmes-2:hover, .filmes-3:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.3);
+}
+
+/* Títulos dos filmes */
+.titulo-filme-1, .titulo-filme-2, .titulo-filme-3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+/* Pôsteres dos filmes */
+.imagem-filme-1, .imagem-filme-2, .imagem-filme-3 {
+    width: 220px;
+    height: 320px;
+    object-fit: cover; /* Garante que as imagens fiquem do mesmo tamanho sem distorcer */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 2px solid #333;
+}
+
+/* Sinopses */
+.resumo-filme-1, .resumo-filme-2, .resumo-filme-3 {
+    font-size: 0.95rem;
+    color: #cccccc;
+    text-align: justify;
+}
+
+/* --- RODAPÉ --- */
+.rodape {
+    background-color: #000000;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #333;
+}
+
+.rodape p {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: #aaaaaa;
+    text-transform: capitalize;
+}
+
+.rodape a {
+    text-decoration: none;
+    margin: 0 15px;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.rodape a:hover {
+    transform: scale(1.1);
+}
+
+/* Logos no rodapé */
+.logo-netflix, .logo-prime {
+    height: 40px;
+    width: auto;
+    border-radius: 5px;
+    background-color: #fff; /* Fundo branco para destacar as logos */
+    padding: 4px 8px;
+}
+}
