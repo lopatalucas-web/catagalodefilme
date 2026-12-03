@@ -1,5 +1,5 @@
 
-/* Configuração geral */
+/* CONFIGURAÇÃO GERAL */
 * {
     margin: 0;
     padding: 0;
@@ -7,124 +7,137 @@
 }
 
 body {
-    background-color: #f5fff5;
-    color: #333;
+    background-color: #050505;
+    color: white;
     font-family: Arial, sans-serif;
 }
 
-/* Cabeçalho */
+/* CABEÇALHO */
 .cabeçalho {
-    background-color: #b9f6ca;
+    background-color: #000;
+    height: 75px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 20px;
-    gap: 20px;
-    border-bottom: 3px solid #69db83;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #222;
 }
 
 .cabeçalho-titulo {
-    color: #228b45;
-    font-size: 35px;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
     text-transform: uppercase;
 }
 
 .imagem-logo {
-    width: 70px;
-    height: 70px;
+    width: 65px;
+    height: 60px;
     object-fit: contain;
 }
 
-/* Área dos filmes */
-.filmes-serie {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    flex-wrap: wrap;
-    gap: 25px;
-    padding: 40px 20px;
+/* ÁREA PRINCIPAL */
+main {
+    padding: 25px;
 }
 
-/* Cards dos filmes */
+.filmes-serie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* CARDS DOS FILMES */
 .filme-1,
 .filmes-2,
 .filmes-3 {
-    background-color: white;
-    width: 300px;
+    background: linear-gradient(135deg, #111, #202020);
+    border: 1px solid #42e600;
+    border-radius: 8px;
+    width: 440px;
     padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(80, 180, 100, 0.2);
-    border: 2px solid #c8f7d0;
-    transition: transform 0.3s;
+    margin-bottom: 20px;
+    transition: 0.3s;
 }
 
 .filme-1:hover,
 .filmes-2:hover,
 .filmes-3:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
+    box-shadow: 0 0 15px #42e600;
 }
 
-/* Títulos dos filmes */
+/* TÍTULOS */
 .titulo-filme-1,
 .titulo-filme-2,
 .titulo-filme-3 {
-    color: #299b50;
-    font-size: 23px;
-    margin-bottom: 15px;
+    color: #42e600;
+    font-size: 25px;
     text-transform: uppercase;
+    margin-bottom: 15px;
 }
 
-/* Imagens */
+/* IMAGENS */
 .imgem-filme-1,
 .filmes-2 img,
 .filmes-3 img {
     width: 100%;
-    height: 350px;
+    height: 220px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 5px;
     margin-bottom: 15px;
 }
 
-/* Resumos */
+/* RESUMOS */
 .resumo-filme1,
 .filmes-2 p,
 .filmes-3 p {
-    color: #555;
+    color: #ddd;
     font-size: 14px;
     line-height: 1.6;
     text-align: justify;
 }
 
-/* Rodapé */
-.rodape {
-    background-color: #b9f6ca;
-    padding: 25px;
-    text-align: center;
-    border-top: 3px solid #69db83;
-}
-
-.rodape p {
-    color: #228b45;
-    margin-bottom: 15px;
-    font-weight: bold;
-}
-
-/* Logo Netflix */
-.logo-netiflix {
-    width: 100px;
-    margin: 10px;
-}
-
-/* Links */
+/* LINKS */
 a {
+    color: #42e600;
     text-decoration: none;
 }
 
-/* Responsividade */
+a:hover {
+    color: white;
+}
+
+/* RODAPÉ */
+.rodape {
+    background-color: #080808;
+    border-top: 1px solid #42e600;
+    padding: 25px;
+    text-align: center;
+}
+
+.rodape p {
+    color: #888;
+    font-size: 13px;
+    margin: 10px;
+}
+
+/* LOGO NETFLIX */
+.logo-netiflix {
+    width: 50px;
+    margin: 10px;
+}
+
+/* CELULAR */
 @media (max-width: 600px) {
+
+    .cabeçalho {
+        padding: 10px;
+    }
+
     .cabeçalho-titulo {
-        font-size: 25px;
+        font-size: 23px;
     }
 
     .filmes-serie {
@@ -135,6 +148,10 @@ a {
     .filme-1,
     .filmes-2,
     .filmes-3 {
-        width: 90%;
+        width: 100%;
+    }
+
+    main {
+        padding: 15px;
     }
 }
